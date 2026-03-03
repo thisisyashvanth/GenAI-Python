@@ -1,0 +1,54 @@
+LLM (Large Language Model)
+An LLM is a statistical model trained to predict the next token in a sequence, given previous tokens.
+It is trained on: Massive text corpora (books, code, articles, docs)
+
+
+Tokens:
+Models operate on tokens, not characters or words.
+A token is not a word. It is a piece of text.
+"cat"          → 1 token
+"unbelievable" → un + believe + able (≈ 3 tokens)
+"ChatGPT"      → Chat + GPT
+
+
+Context Window:
+The maximum number of tokens the model can “see” at once.
+This includes: System instructions, Your prompt, Previous conversation, Model’s own replies
+Example: 8k tokens, 32k tokens, 128k tokens
+
+Once exceeded:
+Oldest tokens are dropped
+The model forgets
+
+This is why:
+Long conversations lose context
+Memory must be re-injected explicitly
+
+
+Prompt: Everything we give the model.
+Completion: What the model generates after the prompt.
+
+
+Temperature:
+Temperature controls randomness in token selection.
+0.0	    Deterministic, conservative
+0.2	    Factual, stable
+0.7	    Creative, balanced
+1.0+	Very creative, risky
+
+Why this exists ?
+At each step, the model has multiple valid next tokens:
+"The sky is"
+→ blue (0.6)
+→ cloudy (0.2)
+→ vast (0.1)
+→ green (0.01)
+Temperature reshapes this probability distribution.
+
+
+Hallucinations:
+A hallucination is when an LLM: Generates confident, plausible, but false information.
+
+LLMs Optimize for plausibility, not truth
+Have no ground-truth validation
+Cannot say “I don’t know” reliably unless prompted
